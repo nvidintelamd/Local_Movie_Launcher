@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Movie Poster Wall</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="appbar">
+      <button id="menuBtn" class="icon-btn" type="button" aria-label="Open menu">☰</button>
+      <input id="searchInput" type="text" placeholder="搜索电影标题..." />
+      <button id="statusBtn" class="status-chip status-btn" type="button"></button>
+    </header>
+
+    <aside id="drawer" class="drawer">
+      <div class="drawer-inner">
+        <section class="drawer-block">
+          <h3>Log</h3>
+          <div id="logPanel" class="log-panel"></div>
+        </section>
+
+        <section class="drawer-block">
+          <h3>资料库 Folder</h3>
+          <input id="libraryPathInput" type="text" placeholder="输入电影资料库路径..." />
+          <button id="pickFolderBtn" type="button">选择目录</button>
+        </section>
+
+        <section class="drawer-block">
+          <button id="refreshBtn" type="button">刷新资料库</button>
+        </section>
+
+        <section class="drawer-block">
+          <button id="missingToggleBtn" type="button" aria-pressed="false">显示缺失海报电影：关</button>
+        </section>
+      </div>
+    </aside>
+    <div id="drawerBackdrop" class="drawer-backdrop"></div>
+
+    <main class="content">
+      <section id="grid" class="grid"></section>
+    </main>
+
+    <div id="contextMenu" class="context-menu hidden">
+      <button id="menuPlayBtn" type="button">Play Movie</button>
+      <button id="menuOpenBtn" type="button">Open Folder</button>
+      <button id="menuCopyBtn" type="button">Copy Title</button>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
