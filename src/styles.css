@@ -289,6 +289,39 @@ body {
   display: none;
 }
 
+.refresh-circle {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: none;
+  background: var(--primary);
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(30, 123, 229, 0.4);
+  z-index: 50;
+  transition: all 200ms ease;
+}
+
+.refresh-circle:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 16px rgba(30, 123, 229, 0.5);
+}
+
+.refresh-circle:active {
+  transform: scale(0.95);
+}
+
+.refresh-circle:disabled {
+  background: var(--muted);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: 0 2px 8px rgba(102, 117, 138, 0.3);
+}
+
 @media (max-width: 900px) {
   .grid {
     grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));

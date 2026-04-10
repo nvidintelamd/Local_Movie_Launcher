@@ -248,10 +248,7 @@ fn check_disk_ntfs(folder: String) -> Result<NtfsCheckResult, String> {
     let warning = if is_ntfs {
         None
     } else {
-        Some(format!(
-            "该磁盘地址不是NTFS，\nEverything不能对非NTFS磁盘做实时更新\n你需要进入GUI的Everything，点击工具 → 选项 → 文件夹 → 选中{}  → 点 重扫描手动来手动更新影视库.",
-            folder
-        ))
+        Some(String::from("该磁盘地址不是NTFS，\n当前使用Rust原生扫描，无需额外配置."))
     };
 
     Ok(NtfsCheckResult {
