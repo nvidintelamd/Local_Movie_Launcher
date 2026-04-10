@@ -100,11 +100,11 @@ fn scan_library(movie_directory: String) -> Result<Vec<db::Movie>, String> {
     let found_paths = match scanner::scan_video_paths(root) {
         Ok(v) => v,
         Err(e) => {
-            logger::log_line(&format!("scan_library es failed: {}", e));
+            logger::log_line(&format!("scan_library failed: {}", e));
             return Err(e);
         }
     };
-    logger::log_line(&format!("scan_library es returned {} items", found_paths.len()));
+    logger::log_line(&format!("scan_library returned {} items", found_paths.len()));
     let mut dedup: HashMap<String, db::Movie> = HashMap::new();
     let mut skipped = 0usize;
 
@@ -249,7 +249,7 @@ fn check_disk_ntfs(folder: String) -> Result<NtfsCheckResult, String> {
         None
     } else {
         Some(format!(
-            "该磁盘地址不是NTFS，\nEverything不能对非NTFS磁盘做实时更新\n你需要进入GUI的Everything，点击工具 → 选项 → 文件夹 → 选中{}  → 点 重扫描手动来手动更新影视库.",
+            "该磁盘地址不是NTFS，\n系统将使用内置扫描器进行索引更新。",
             folder
         ))
     };

@@ -46,6 +46,12 @@ async function boot() {
   addLog("应用启动");
   reportClientLog("boot start");
   await loadInitialData();
+  // 自动执行一次刷新
+  const folder = el.libraryPathInput.value.trim();
+  if (folder) {
+    addLog("自动刷新资料库");
+    await onRefreshLibrary();
+  }
   reportClientLog("boot done");
 }
 
