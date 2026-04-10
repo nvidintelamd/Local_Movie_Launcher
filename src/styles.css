@@ -289,6 +289,38 @@ body {
   display: none;
 }
 
+.refresh-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: none;
+  background: var(--primary);
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(30, 123, 229, 0.4);
+  z-index: 50;
+  transition: transform 120ms ease, background 120ms ease;
+}
+
+.refresh-btn:hover {
+  background: #1a6fe0;
+  transform: scale(1.05);
+}
+
+.refresh-btn:active {
+  transform: scale(0.95);
+}
+
+.refresh-btn:disabled {
+  background: #a0c0e8;
+  cursor: not-allowed;
+  transform: none;
+}
+
 @media (max-width: 900px) {
   .grid {
     grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
